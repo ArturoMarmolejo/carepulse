@@ -33,10 +33,11 @@ export const FormFieldType = {
 
 export type FormFieldType = (typeof FormFieldType)[keyof typeof FormFieldType]
 
-// Generic over the form's values, so `name` only accepts real field names of that form
-interface CustomProps<T extends FieldValues> {
+// Generic over the form's values (T) and the field's name (TName): `name` only accepts
+// real field names, and renderSkeleton's `field.value` gets that one field's exact type
+interface CustomProps<T extends FieldValues, TName extends Path<T> = Path<T>> {
     control: Control<T>
-    name: Path<T>
+    name: TName
     fieldType: FormFieldType
     label?: string
     placeholder?: string
@@ -46,16 +47,17 @@ interface CustomProps<T extends FieldValues> {
     dateFormat?: string
     showTimeSelect?: boolean
     children?: ReactNode
-    renderSkeleton?: (field: ControllerRenderProps<T, Path<T>>) => ReactNode
+    renderSkeleton?: (field: ControllerRenderProps<T, TName>) => ReactNode
 }
 
-interface RenderInputProps<T extends FieldValues> {
-    field: ControllerRenderProps<T, Path<T>>
-    props: CustomProps<T>
+interface RenderInputProps<T extends FieldValues, TName extends Path<T>> {
+    field: ControllerRenderProps<T, TName>
+    props: CustomProps<T, TName>
     invalid: boolean
 }
 
-const RenderInput = <T extends FieldValues>({ field, props, invalid }: RenderInputProps<T>) => {
+const RenderInput = <T extends FieldValues, TName extends Path<T>>(
+    { field, props, invalid }: RenderInputProps<T, TName>) => {
     switch (props.fieldType) {
         case FormFieldType.INPUT:
             return (
@@ -165,7 +167,9 @@ const RenderInput = <T extends FieldValues>({ field, props, invalid }: RenderInp
     }
 }
 
-const CustomFormField = <T extends FieldValues>(props: CustomProps<T>) => {
+const CustomFormField = <T extends FieldValues, TName extends Path<T>>(
+    props: CustomProps<T, TName>
+) => {
     const { control, name, label, fieldType } = props
 
     return (

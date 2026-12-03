@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   experimental: {
     agentUpgrade: "security",
+    // Server actions accept 1 MB by default: raise it so ID document photos fit
+    serverActions: {
+      bodySizeLimit: "10mb"
+    }
   },
   turbopack: {
     rules: {
