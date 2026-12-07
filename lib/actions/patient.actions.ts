@@ -6,6 +6,7 @@ import {
 } from "@/lib/appwrite.config";
 import {parseStringify} from "@/lib/utils";
 import {InputFile} from "node-appwrite/file";
+import {Patient} from "@/types/appwrite.types";
 
 export const createUser = async (user: CreateUserParams) => {
     try {
@@ -38,6 +39,20 @@ export const getUser = async (userId: string) => {
         // 404 = no user with this ID (e.g. a mistyped URL): the page shows its not-found UI
         if (error instanceof AppwriteException && error.code === 404) return null
         console.error("getUser failed: ",error)
+        throw error
+    }
+}
+
+export const getPatient = async (userId: string) => {
+    try {
+        const patients = await tablesDB.listRows<Patient>({
+            databaseId: DATABASE_ID!,
+            tableId: PATIENT_TABLE_ID!,
+            queries: [Query.equal("userId", [userId]), Query.limit(1)]
+        })
+        return patients.rows[0] ? parseStringify(patients.rows[0]) : null
+    } catch (error) {
+        console.error("getPatient failed: ",error)
         throw error
     }
 }

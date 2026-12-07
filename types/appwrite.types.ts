@@ -1,11 +1,11 @@
 import { Models } from "node-appwrite";
 
-export interface Patient extends Models.Document {
+export interface Patient extends Models.Row {
     userId: string;
     name: string;
     email: string;
     phone: string;
-    birthDate: Date;
+    birthDate: string;
     gender: Gender;
     address: string;
     occupation: string;
@@ -24,7 +24,7 @@ export interface Patient extends Models.Document {
     privacyConsent: boolean;
 }
 
-export interface Appointment extends Models.Document {
+export interface Appointment extends Models.Row {
     patient: Patient;
     schedule: Date;
     status: Status;

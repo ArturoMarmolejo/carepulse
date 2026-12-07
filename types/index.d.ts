@@ -40,7 +40,7 @@ declare type CreateAppointmentParams = {
     reason: string;
     schedule: Date;
     status: Status;
-    note: string | undefined;
+    note?: string;
 };
 
 declare type UpdateAppointmentParams = {
