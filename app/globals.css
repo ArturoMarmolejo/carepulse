@@ -320,7 +320,8 @@
 }
 
 @utility shad-otp-slot {
-    @apply text-36-bold! justify-center! flex! border! border-dark-500! rounded-lg! size-16! gap-4!;
+    @apply text-36-bold! justify-center! flex! border! border-dark-500! rounded-lg! size-16!
+        data-[active=true]:border-green-500! data-[active=true]:ring-green-500/30!;
 }
 
 @utility shad-alert-dialog {

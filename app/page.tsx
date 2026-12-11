@@ -1,11 +1,15 @@
 import Image from "next/image";
 import PatientForm from "@/components/forms/PatientForm";
 import Link from "next/link";
+import {Suspense} from "react";
+import PasskeyModal from "@/components/PasskeyModal";
 
 export default function Home() {
     return (
         <div className="flex h-screen max-h-screen">
-            {/*TODO: OTP Verification | Passkey Modal */}
+            <Suspense fallback={null}>
+                <PasskeyModal />
+            </Suspense>
             <section className="remove-scrollbar container my-auto">
                 <div className="sub-container max-w-124">
                     <Image
